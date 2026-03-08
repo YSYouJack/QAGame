@@ -1,50 +1,61 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: [ALL_CAPS_IDENTIFIER] -> 1.0.0
+- List of modified principles:
+  - [PRINCIPLE_1_NAME] -> I. Code Quality (Excellence & Readability)
+  - [PRINCIPLE_2_NAME] -> II. Testing Standards (Reliability & Verification)
+  - [PRINCIPLE_3_NAME] -> III. Security-First (Protection & Privacy)
+  - [PRINCIPLE_4_NAME] -> IV. Maintainable & Modular (Simplicity & Isolation)
+  - [PRINCIPLE_5_NAME] -> V. Easy-Modification (Flexibility & Extensibility)
+- Added sections: Technology Stack & Standards, Development Workflow
+- Removed sections: None
+- Templates requiring updates:
+  - .specify/templates/plan-template.md (✅ updated/aligned)
+  - .specify/templates/spec-template.md (✅ updated/aligned)
+  - .specify/templates/tasks-template.md (✅ updated/aligned)
+- Follow-up TODOs:
+  - TODO(PROJECT_NAME): Verified as QAGame.
+  - TODO(RATIFICATION_DATE): Set to 2026-03-08.
+  - TODO(TECH_STACK): Update placeholders once stack is finalized.
+-->
+
+# QAGame Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Code Quality (Excellence & Readability)
+All code MUST be readable, idiomatic, and self-documenting. Use clear naming, avoid clever hacks, and maintain consistent style. Complexity MUST be isolated into well-defined abstractions. Code reviews MUST prioritize readability and maintainability over brevity.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Testing Standards (Reliability & Verification)
+Testing is non-negotiable. Every feature MUST have unit tests covering both success and failure paths. Integration tests MUST be used for cross-component workflows. Changes MUST NOT be considered complete without passing automated verification. TDD is HIGHLY RECOMMENDED.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Security-First (Protection & Privacy)
+Security is baked in, not bolted on. Never commit secrets, API keys, or sensitive data to the repository. All inputs MUST be validated. The principle of least privilege applies to all system components and operations. Regular security audits of dependencies ARE REQUIRED.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Maintainable & Modular (Simplicity & Isolation)
+Keep components small, focused, and decoupled. Follow SOLID principles and prefer composition over inheritance. Documentation MUST stay in sync with implementation. Avoid global state and hidden side effects to ensure the system remains easy to reason about.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Easy-Modification (Flexibility & Extensibility)
+Design for change. Use interfaces and dependency injection to allow behavior to be swapped or extended without modifying core logic. Minimize coupling between unrelated modules. The codebase MUST remain flexible enough to accommodate shifting requirements without major refactoring.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Stack & Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+The project uses a modern tech stack prioritized for type safety and performance. Adhere to the established patterns for:
+- Language: [NEEDS CLARIFICATION]
+- Framework: [NEEDS CLARIFICATION]
+- Linting/Formatting: Standard rules enforced via CI.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+The project follows a Spec-Driven Development (SDD) process:
+1. **Specification**: Define user stories and requirements in `spec.md`.
+2. **Planning**: Research and design the implementation in `plan.md`.
+3. **Tasks**: Break down the work into independently testable units in `tasks.md`.
+4. **Implementation**: Code and test iteratively.
+5. **Validation**: Verify against success criteria and constitution principles.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other informal practices. Amendments MUST be documented in the Sync Impact Report and reflected in a version bump. All pull requests MUST be reviewed for compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-03-08 | **Last Amended**: 2026-03-08
