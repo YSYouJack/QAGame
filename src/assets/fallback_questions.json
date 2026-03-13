@@ -1,0 +1,49 @@
+{
+  "1": [
+    {
+      "prompt": "台灣的形狀像什麼？",
+      "options": ["地瓜", "香蕉"],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "我們住在什麼顏色的星球？",
+      "options": ["藍色", "紅色"],
+      "correctIndex": 0
+    }
+  ],
+  "2": [
+    {
+      "prompt": "台北市最高的建築物是什麼？",
+      "options": ["台北101", "新光三越"],
+      "correctIndex": 0
+    }
+  ],
+  "3": [
+    {
+      "prompt": "台灣的玉山是東亞最高的山嗎？",
+      "options": ["是的", "不是"],
+      "correctIndex": 0
+    }
+  ],
+  "4": [
+    {
+      "prompt": "台灣最長的河流是哪一條？",
+      "options": ["濁水溪", "淡水河"],
+      "correctIndex": 0
+    }
+  ],
+  "5": [
+    {
+      "prompt": "台灣主要的電力來源之一是什麼？",
+      "options": ["火力發電", "風力發電"],
+      "correctIndex": 0
+    }
+  ],
+  "6": [
+    {
+      "prompt": "台灣的民主制度包含總統直選嗎？",
+      "options": ["包含", "不包含"],
+      "correctIndex": 0
+    }
+  ]
+}

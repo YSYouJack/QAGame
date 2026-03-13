@@ -1,1 +1,16 @@
+# Node.js
+node_modules/
+dist/
+build/
+*.log
+.env*
+coverage/
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Gemini CLI
 .gemini/
