@@ -5,7 +5,7 @@ import { GameScene } from './components/GameScene';
 import { ResultsScreen } from './components/ResultsScreen';
 
 function App() {
-  const { session, startSession, handleAnswer, loading } = useGameSession();
+  const { session, startSession, handleAnswer, resetGame, loading } = useGameSession();
 
   return (
     <div className="min-h-screen bg-blue-900 text-white relative overflow-hidden">
