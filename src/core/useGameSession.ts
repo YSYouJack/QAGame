@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { GameSession, Question, ResultEntry, AnimationKey } from './types';
-import { generateQuestion } from '../services/gemini';
+import { generateQuestions } from '../services/gemini';
 import fallbackQuestions from '../assets/fallback_questions.json';
 
 const INITIAL_SESSION: GameSession = {
@@ -26,26 +26,29 @@ export const useGameSession = () => {
       results: [],
     }));
 
-    const questions: Question[] = [];
-    for (let i = 0; i < 5; i++) {
-      try {
-        const q = await generateQuestion(level);
-        console.log(`Question ${i + 1}: Generated via Gemini API`);
-        questions.push({
-          id: Math.random().toString(36).substr(2, 9),
-          ...q,
-        } as Question);
-      } catch (e) {
-        console.warn(`Question ${i + 1}: API failed, using Fallback. Error:`, e);
-        const fallbacks = (fallbackQuestions as any)[level.toString()];
-        const randomFallback = fallbacks[Math.floor(Math.random() * fallbacks.length)];
-        questions.push({
-          id: Math.random().toString(36).substr(2, 9),
-          ...randomFallback,
-          difficulty: level,
-          source: 'Fallback',
-        } as Question);
-      }
+    let questions: Question[] = [];
+    
+    try {
+      const generatedQ = await generateQuestions(level);
+      console.log(`Successfully generated 5 questions via Gemini API`);
+      questions = generatedQ.map(q => ({
+        id: Math.random().toString(36).substr(2, 9),
+        ...q,
+      })) as Question[];
+    } catch (e) {
+      console.warn(`API failed, using Fallback. Error:`, e);
+      const fallbacks = (fallbackQuestions as any)[level.toString()];
+      
+      // Get 5 unique random questions from fallback (or as many as available)
+      const shuffled = [...fallbacks].sort(() => 0.5 - Math.random());
+      const selectedFallbacks = shuffled.slice(0, 5);
+      
+      questions = selectedFallbacks.map(q => ({
+        id: Math.random().toString(36).substr(2, 9),
+        ...q,
+        difficulty: level,
+        source: 'Fallback',
+      })) as Question[];
     }
 
     setSession(prev => ({
