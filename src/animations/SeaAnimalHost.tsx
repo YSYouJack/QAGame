@@ -42,14 +42,15 @@ export const SeaAnimalHost: React.FC<SeaAnimalHostProps> = ({ animationKey }) =>
       <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Jellyfish body */}
         <motion.path
+          initial={{ d: "M40 100C40 66.8629 66.8629 40 100 40C133.137 40 160 66.8629 160 100V120H40V100Z" }}
           d="M40 100C40 66.8629 66.8629 40 100 40C133.137 40 160 66.8629 160 100V120H40V100Z"
           fill="#4FD1C5"
         />
         {/* Tentacles */}
-        <motion.rect x="50" y="120" width="10" height="40" rx="5" fill="#4FD1C5" animate={{ height: [40, 60, 40] }} transition={{ duration: 1.5, repeat: Infinity }} />
-        <motion.rect x="80" y="120" width="10" height="60" rx="5" fill="#4FD1C5" animate={{ height: [60, 40, 60] }} transition={{ duration: 2, repeat: Infinity }} />
-        <motion.rect x="110" y="120" width="10" height="45" rx="5" fill="#4FD1C5" animate={{ height: [45, 65, 45] }} transition={{ duration: 1.8, repeat: Infinity }} />
-        <motion.rect x="140" y="120" width="10" height="55" rx="5" fill="#4FD1C5" animate={{ height: [55, 35, 55] }} transition={{ duration: 2.2, repeat: Infinity }} />
+        <motion.rect x="50" y="120" width="10" height="40" rx="5" fill="#4FD1C5" style={{ originY: 0 }} animate={{ scaleY: [1, 1.5, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
+        <motion.rect x="80" y="120" width="10" height="60" rx="5" fill="#4FD1C5" style={{ originY: 0 }} animate={{ scaleY: [1, 0.66, 1] }} transition={{ duration: 2, repeat: Infinity }} />
+        <motion.rect x="110" y="120" width="10" height="45" rx="5" fill="#4FD1C5" style={{ originY: 0 }} animate={{ scaleY: [1, 1.44, 1] }} transition={{ duration: 1.8, repeat: Infinity }} />
+        <motion.rect x="140" y="120" width="10" height="55" rx="5" fill="#4FD1C5" style={{ originY: 0 }} animate={{ scaleY: [1, 0.63, 1] }} transition={{ duration: 2.2, repeat: Infinity }} />
         
         {/* Eyes */}
         <circle cx="80" cy="80" r="8" fill="white" />
@@ -59,11 +60,12 @@ export const SeaAnimalHost: React.FC<SeaAnimalHostProps> = ({ animationKey }) =>
         
         {/* Mouth */}
         <motion.path
-          d="M85 105Q100 115 115 105"
+          initial={{ d: "M85 105Q100 115 115 105" }}
+          animate={{ d: animationKey === 'CORRECT' ? "M85 105Q100 125 115 105" : "M85 105Q100 115 115 105" }}
           stroke="black"
           strokeWidth="3"
           strokeLinecap="round"
-          animate={animationKey === 'CORRECT' ? { d: "M85 105Q100 125 115 105" } : { d: "M85 105Q100 115 115 105" }}
+          fill="transparent"
         />
       </svg>
       <div className="mt-4 text-xl font-bold text-teal-700 bg-white/80 px-4 py-2 rounded-full shadow-lg">

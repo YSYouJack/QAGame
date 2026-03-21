@@ -30,11 +30,13 @@ export const useGameSession = () => {
     for (let i = 0; i < 5; i++) {
       try {
         const q = await generateQuestion(level);
+        console.log(`Question ${i + 1}: Generated via Gemini API`);
         questions.push({
           id: Math.random().toString(36).substr(2, 9),
           ...q,
         } as Question);
       } catch (e) {
+        console.warn(`Question ${i + 1}: API failed, using Fallback. Error:`, e);
         const fallbacks = (fallbackQuestions as any)[level.toString()];
         const randomFallback = fallbacks[Math.floor(Math.random() * fallbacks.length)];
         questions.push({

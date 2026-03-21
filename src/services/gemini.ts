@@ -32,13 +32,16 @@ const schema = {
 };
 
 export const generateQuestion = async (grade: number): Promise<Partial<Question>> => {
-  const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash",
-    generationConfig: {
-      responseMimeType: "application/json",
-      responseSchema: schema,
+  const model = genAI.getGenerativeModel(
+    {
+      model: "gemini-2.5-flash-lite",
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: schema,
+      },
     },
-  });
+    { apiVersion: "v1beta" }
+  );
 
   const prompt = `你是一個負責為台灣小學生設計問題的小幫手。
 請產生一個關於台灣、適合國小 ${grade} 年級程度的問題。
